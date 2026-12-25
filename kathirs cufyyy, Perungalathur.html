@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kathirs cufyyy, Perungalathur</title>
+<meta name="claude:search" content="Website for kathirs cufyyy, a hotel in Perungalathur, Chennai. Visitors browse the food menu, add dishes, book a table, enter their details and try a demo online payment. Green and coffee-brown restaurant design.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@600;800&family=Mukta+Malar:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2ec;--card:#fff;--ink:#22150f;--mute:#66584f;--leaf:#1f5c43;--on:#fff;--gold:#f2b32c;--line:#cdd6cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17120f;--card:#231c17;--ink:#f3ebe3;--mute:#b9aaa0;--leaf:#7cc4a2;--on:#10261c;--line:#43372e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17120f;--card:#231c17;--ink:#f3ebe3;--mute:#b9aaa0;--leaf:#7cc4a2;--on:#10261c;--line:#43372e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Malar",sans-serif}
+h1,h2,h3{font-family:"Baloo Thambi 2",sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(3rem,11vw,6.5rem)}h2{font-size:2rem}
+nav,header,section,footer{padding:16px max(20px,calc(50% - 480px))}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end}
+a{color:var(--leaf);font-weight:600;text-decoration:none}
+header{background:#4a2616;color:#fff;padding-top:56px;padding-bottom:56px;border-bottom:10px solid var(--gold)}
+header a{display:inline-block;background:var(--gold);color:#22150f;padding:10px 22px;border-radius:30px;margin:8px 8px 0 0}
+section{padding-top:36px;padding-bottom:20px}
+.grid{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:10px 0}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+button{cursor:pointer;font-weight:600}.main{background:var(--leaf);color:var(--on);border:0;width:100%;margin-top:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;margin-top:10px;font-weight:600}label input,label select{display:block;width:100%;font-weight:400}
+.box{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px}
+.msg{font-weight:600;color:var(--leaf)}footer{border-top:1px solid var(--line);margin-top:24px}
+</style></head><body>
+<nav><a href="#menu">Menu</a><a href="#book">Book a table</a><a href="#pay">Pay</a></nav>
+<header><h1>kathirs cufyyy</h1><p>Hot filter coffee, crisp dosas and full meals in Perungalathur, Chennai.</p><a href="#menu">See the menu</a><a href="#book">Book a table</a></header>
+
+<section id="menu"><h2>Food menu</h2><div class="grid" id="list"></div></section>
+
+<section id="book"><h2>Your details and table</h2>
+<form class="box" id="bf"><div class="grid">
+<label>Name<input id="nm" required autocomplete="name"></label>
+<label>Mobile number<input id="mob" type="tel" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></label>
+<label>Email (optional)<input type="email"></label>
+<label>Date<input id="dt" type="date" required></label>
+<label>Time<input id="tm" type="time" required min="07:00" max="22:00"></label>
+<label>Guests<select id="gs"><option>1</option><option selected>2</option><option>4</option><option>6</option><option>8</option></select></label>
+<label>Table<select id="tb"><option>Window</option><option>Family</option><option>AC hall</option></select></label>
+</div><button class="main">Book table</button><p class="msg" id="bm" role="status"></p></form></section>
+
+<section id="pay"><h2>Your order and payment</h2>
+<div class="box"><div id="cart"></div><h3 id="tot"></h3>
+<label>Pay by<select id="pm"><option>UPI</option><option>Debit or credit card</option><option>Cash at the hotel</option></select></label>
+<button class="main" id="pb">Confirm payment</button><p class="msg" id="pmsg" role="status"></p>
+<small>Demo only: no money is charged.</small></div></section>
+
+<footer><h3>Visit kathirs cufyyy</h3>Perungalathur, Chennai<br>Phone: <a href="tel:+916385654034">6385654034</a></footer>
+<script>
+const M=[["Filter coffee",30],["Masala tea",20],["Idli (2 pcs)",40],["Masala dosa",80],["Pongal",60],["Medu vada (2 pcs)",40],["Veg meals",120],["Chicken biryani",180],["Parotta (2 pcs)",50],["Gulab jamun",50]];
+const q=M.map(()=>0),$=i=>document.getElementById(i);
+M.forEach(([n,p],i)=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<span>${n}<br><b>₹${p}</b></span><button aria-label="Add ${n}">Add</button>`;d.lastChild.onclick=()=>{q[i]++;draw()};$("list").append(d)});
+function draw(){const c=$("cart");c.innerHTML="";let t=0;M.forEach(([n,p],i)=>{if(!q[i])return;t+=p*q[i];const d=document.createElement("div");d.className="item";d.innerHTML=`<span>${n} × ${q[i]}, ₹${p*q[i]}</span><button aria-label="Remove one ${n}">Remove</button>`;d.lastChild.onclick=()=>{q[i]--;draw()};c.append(d)});if(!t)c.textContent="Your order is empty. Add dishes from the menu.";$("tot").textContent="Total: ₹"+t;$("pmsg").textContent=""}
+draw();
+const n=new Date();$("dt").min=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("bf").onsubmit=e=>{e.preventDefault();$("bm").textContent=`Table booked (demo), ${$("nm").value}: ${$("tb").value}, ${$("gs").value} guest(s), ${$("dt").value} at ${$("tm").value}.`};
+$("pb").onclick=()=>{const t=$("tot").textContent;$("pmsg").textContent=t==="Total: ₹0"?"Add a dish before paying.":!$("nm").value||!$("mob").checkValidity()||!$("mob").value?"Enter your name and mobile number in Your details first.":`Order confirmed (demo). ${t}, ${$("pm").value}.`};
+</script></body></html>
